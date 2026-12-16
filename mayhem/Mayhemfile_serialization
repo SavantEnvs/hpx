@@ -1,0 +1,14 @@
+project: savantenvs/hpx
+target: serialization
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/serialization/testsuite
+cmds:
+  # The archive's collection loaders trust the element count read from the
+  # buffer and reserve/resize to it without checking it against the bytes
+  # left (one upstream bug). -malloc_limit_mb stops such an allocation at
+  # 256 MB with a stack through the HPX loader, instead of letting ASan
+  # allocate and zero gigabytes on every such input.
+  - cmd: /mayhem/build/fuzz-harnesses/fuzz_serialization -malloc_limit_mb=256
+    libfuzzer: true
+    timeout: 5

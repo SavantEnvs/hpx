@@ -1,0 +1,9 @@
+project: savantenvs/hpx
+target: ini
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/ini/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzz-harnesses/fuzz_ini
+    libfuzzer: true
+    timeout: 5

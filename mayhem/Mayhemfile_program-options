@@ -1,0 +1,9 @@
+project: savantenvs/hpx
+target: program-options
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/program-options/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzz-harnesses/fuzz_program_options
+    libfuzzer: true
+    timeout: 5

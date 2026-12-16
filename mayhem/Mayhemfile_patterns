@@ -1,0 +1,9 @@
+project: savantenvs/hpx
+target: patterns
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/patterns/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzz-harnesses/fuzz_patterns
+    libfuzzer: true
+    timeout: 5
